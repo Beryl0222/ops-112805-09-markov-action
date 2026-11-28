@@ -1,0 +1,105 @@
+{
+  "states": [
+    "clear",
+    "fog",
+    "storm",
+    "absorbed",
+    "isolated"
+  ],
+  "rates": [
+    [
+      "a",
+      "clear",
+      "fog",
+      "front",
+      1
+    ],
+    [
+      "b",
+      "fog",
+      "storm",
+      "front",
+      0.5
+    ],
+    [
+      "c",
+      "fog",
+      "storm",
+      "local",
+      1
+    ],
+    [
+      "d",
+      "storm",
+      "absorbed",
+      "settle",
+      1
+    ],
+    [
+      "e",
+      "storm",
+      "clear",
+      "recovery",
+      1
+    ]
+  ],
+  "params": {
+    "front": 0.9,
+    "local": 0.2,
+    "settle": 1.1,
+    "recovery": 0
+  },
+  "initial": [
+    0.8,
+    0.2,
+    0,
+    0,
+    0
+  ],
+  "observations": [
+    [
+      0,
+      [
+        "clear",
+        "fog"
+      ],
+      1
+    ],
+    [
+      0.25,
+      [
+        "storm"
+      ],
+      -2
+    ],
+    [
+      11,
+      [
+        "absorbed"
+      ],
+      4
+    ],
+    [
+      11,
+      [
+        "isolated"
+      ],
+      5
+    ]
+  ],
+  "budgets": [
+    {
+      "steps": 24,
+      "forward_atol": 1e-06,
+      "gradient_atol": 1e-09
+    },
+    {
+      "steps": 240,
+      "forward_atol": 1e-10,
+      "gradient_atol": 1e-08
+    }
+  ],
+  "limits": {
+    "large_states": 50000
+  }
+}
